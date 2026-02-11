@@ -1,0 +1,99 @@
+.live-edit-indicators {
+  padding: 8px 20px;
+  background-color: #f0fdf4;
+  border-top: 1px solid #d1e7d1;
+  border-bottom: 1px solid #d1e7d1;
+}
+
+.indicator-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #15803d;
+  margin-bottom: 4px;
+  animation: slideIn 0.3s ease;
+}
+
+.indicator-item:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.indicator-avatar {
+  font-size: 14px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  border-radius: 50%;
+  border: 1px solid #d1e7d1;
+}
+
+.indicator-text {
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.indicator-dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.indicator-dots span {
+  display: inline-block;
+  width: 2px;
+  height: 2px;
+  background-color: #15803d;
+  border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+
+.indicator-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.indicator-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 60%, 100% {
+    opacity: 0.5;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+.indicator-editing::before {
+  content: '✎ ';
+  color: #10b981;
+  font-weight: 700;
+}
+
+.indicator-typing::before {
+  content: '⌨️ ';
+}
+
+@media (max-width: 768px) {
+  .live-edit-indicators {
+    padding: 6px 16px;
+  }
+
+  .indicator-item {
+    font-size: 11px;
+  }
+}
